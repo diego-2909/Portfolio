@@ -88,3 +88,10 @@ $$;
 
 revoke all on function public.track(text, text, text, text) from public;
 grant execute on function public.track(text, text, text, text) to anon, authenticated;
+
+-- -----------------------------------------------------------------------------
+-- 5. Entrée dédiée aux visites directes (diego-cortes.dev sans /code)
+-- -----------------------------------------------------------------------------
+insert into public.links (code, company, note)
+values ('direct', 'Accès direct', 'Visites sur diego-cortes.dev sans lien dédié')
+on conflict (code) do nothing;

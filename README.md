@@ -42,13 +42,15 @@ et `result` (le résultat), en français et en anglais : `L('…', '…')`.
 Après un changement, LinkedIn garde l'ancienne image en cache : la rafraîchir avec
 https://www.linkedin.com/post-inspector/
 
-## Liens uniques par recruteur (Supabase)
+## Liens uniques et suivi des visites (Supabase)
 
-Chaque candidature reçoit son propre lien, avec un code court choisi à la main (`https://diego-cortes.dev/cg`)
+Chaque candidature peut recevoir son propre lien, avec un code court choisi à la main (`https://diego-cortes.dev/cg`)
 ou tiré au sort (`https://diego-cortes.dev/k7f3x9ab`). L'ancien format `?r=` marche toujours.
 À l'ouverture, le code est retiré de l'adresse affichée : elle redevient `diego-cortes.dev`.
-Quand il est ouvert, le site enregistre l'ouverture, les aperçus de projets consultés,
+Les visites directes sur `https://diego-cortes.dev` (sans code) sont également enregistrées sous l'entrée « Accès direct » (`code = 'direct'`), créée automatiquement à l'ouverture de `/admin/`.
+Quand la page est ouverte, le site enregistre l'ouverture, les aperçus de projets consultés,
 le téléchargement du CV et le passage en anglais. Aucune adresse IP, aucun cookie.
+Les robots sont ignorés, et dès la connexion à `/admin/`, le navigateur est marqué comme exclu (`Mes visites ignorées`, désactivable d'un clic pour tester).
 
 ### Mise en place (une seule fois)
 
@@ -65,11 +67,12 @@ le téléchargement du CV et le passage en anglais. Aucune adresse IP, aucun coo
 ### Utilisation
 
 - Ouvrir **https://diego-cortes.dev/admin/** et se connecter.
+- La section **« Activité par heure »** affiche les visites créneau par créneau (`00h`–`23h`), filtrables entre « Tout », « Accès direct » et « Liens dédiés », jour par jour.
 - Saisir l'entreprise, éventuellement un code court (ex. `cg` pour Capgemini) et une note,
   cliquer sur « Générer le lien », puis « Copier le lien ».
   Sans code, un code de 8 caractères est tiré au sort.
 - Coller ce lien dans la candidature. Le tableau « Suivi » indique ensuite si le lien a été ouvert,
-  combien de fois, quand, et ce qui a été consulté.
+  combien de fois, quand, et ce qui a été consulté (bouton « Historique » pour le détail horodaté).
 
 Les liens sont stockés dans Supabase, indépendamment du code : redéployer le site ne les casse pas,
 tant que la lecture du code est conservée dans `app.js` et la règle de `vercel.json` en place.

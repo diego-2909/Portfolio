@@ -437,9 +437,9 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Liens uniques par recruteur : diego-cortes.dev/?r=code
-  // Enregistre l'ouverture du lien et ce qui est consulté (aperçus, CV, langue).
-  // Rien n'est envoyé sans code valide ou tant que config.js est vide.
+  // Suivi des visites : lien unique (diego-cortes.dev/code) ou accès direct ('direct').
+  // Enregistre l'ouverture et ce qui est consulté (aperçus, CV, langue).
+  // Rien n'est envoyé si config.js est vide, s'il s'agit d'un robot ou de Diego lui-même.
   // Côté base : supabase/schema.sql.
   // ---------------------------------------------------------------------------
   var tracking = (function () {
@@ -447,14 +447,22 @@
     var enabled = !!(cfg.supabaseUrl && cfg.supabaseAnonKey);
     function read(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
     function store(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignoré */ } }
+    function isIgnored() {
+      try { if (localStorage.getItem('pf_ignore') === '1') return true; } catch (e) { /* ignoré */ }
+      if (navigator.webdriver) return true;
+      var ua = navigator.userAgent || '';
+      return /bot|crawl|spider|slurp|facebookexternalhit|linkedinbot|whatsapp|slackbot|discordbot|preview|headless|lighthouse|pingdom|uptime/i.test(ua);
+    }
 
     // Le code vient de l'adresse : diego-cortes.dev/cg (code court) ou diego-cortes.dev/?r=k7f3x9ab.
+    // Sans code (diego-cortes.dev nu), on utilise 'direct' pour compter aussi les visites directes.
+    var DEFAULT_CODE = 'direct';
     var CODE_RE = /^[a-z0-9][a-z0-9-]{1,19}$/;
     var fromPath = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '')).toLowerCase();
     var fromQuery = (new URLSearchParams(location.search).get('r') || '').toLowerCase();
     var fromUrl = CODE_RE.test(fromQuery) ? fromQuery : (CODE_RE.test(fromPath) && fromPath !== 'index.html' ? fromPath : '');
-    var code = fromUrl || read('pf_r');
-    if (code) store('pf_r', code);
+    var code = fromUrl || read('pf_r') || DEFAULT_CODE;
+    if (fromUrl) store('pf_r', fromUrl);
     // Le code est gardé pour la visite, puis retiré de l'adresse affichée : elle redevient diego-cortes.dev.
     if ((fromPath || fromQuery) && window.history && history.replaceState) {
       try {
@@ -470,7 +478,7 @@
     }
 
     function send(event, detail) {
-      if (!enabled || !code) return;
+      if (!enabled || !code || isIgnored()) return;
       try {
         fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/track', {
           method: 'POST',
@@ -484,7 +492,7 @@
     // L'ouverture est comptée une fois par session, après une seconde de page visible :
     // les robots d'aperçu (LinkedIn, Slack, Outlook…) n'exécutent pas ce code ou repartent avant.
     function opened() {
-      if (!enabled || !code || read('pf_opened') === code) return;
+      if (!enabled || !code || isIgnored() || read('pf_opened') === code) return;
       var timer = null;
       function arm() {
         clearTimeout(timer);
