@@ -508,7 +508,7 @@
     var content = getContent(state.lang);
     var t = content.t;
     document.documentElement.lang = t.code;
-    document.title = state.lang === 'fr' ? 'Diego Cortes — Développeur full-stack' : 'Diego Cortes — Full-stack developer';
+    document.title = state.lang === 'fr' ? 'Diego Cortes — Ingénieur logiciel' : 'Diego Cortes — Software engineer';
     $('#skip-link').textContent = state.lang === 'fr' ? 'Aller au contenu' : 'Skip to content';
     $('#header').innerHTML = renderHeader(t);
     $('#main').innerHTML =

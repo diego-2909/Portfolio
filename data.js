@@ -17,8 +17,8 @@ function getContent(lang) {
         code: 'fr', navLabel: 'Navigation principale', langLabel: 'Langue', techLabel: 'Technologies', timelineLabel: 'Projets, du plus récent au plus ancien',
         nav: { projects: 'Projets', experience: 'Expérience', skills: 'Compétences', education: 'Formation', contact: 'Contact' },
         hero: {
-          role: "Développeur full-stack à Toulouse, diplômé d'un Master MIAGE",
-          intro: "Je conçois et développe des applications web, de l'analyse du besoin à la mise en production. Mon expérience chez Airbus Operations m'a également amené à piloter techniquement un projet, en collaboration avec des équipes métier et sécurité.",
+          role: "Ingénieur logiciel à Toulouse, diplômé d'un Master MIAGE",
+          intro: "Je conçois, réalise et fais évoluer des applications web, de l'analyse du besoin jusqu'à la mise en production. Mon expérience chez Airbus Operations m'a également amené à piloter techniquement un projet, en lien étroit avec les équipes métier et sécurité.",
           status: 'Disponible · CDI · Toulouse', ctaContact: 'Me contacter', ctaCv: 'Télécharger le CV',
           basedLabel: 'Basé à', degreeLabel: 'Diplôme', degree: 'Master MIAGE', linksLabel: 'Liens', cv: 'CV (PDF)',
           photoAlt: 'Portrait de Diego Cortes'
@@ -27,7 +27,7 @@ function getContent(lang) {
           title: 'À propos',
           lead: '',
           paras: [
-            "Diplômé d'un Master MIAGE en Ingénierie des Processus Métiers, j'ai acquis trois ans d'expérience en développement informatique, en alternance chez Airbus Operations et Andil.",
+            "Diplômé d'un Master MIAGE en Ingénierie des Processus Métiers, j'ai acquis trois ans d'expérience en ingénierie logicielle et développement d'applications, en alternance chez Airbus Operations et Andil.",
             "Chez Airbus, en tant que développeur et responsable projet, j'ai pris en charge une application de recertification des accès Google Drive, du recueil des besoins jusqu'à la mise en production, entre développement et coordination avec les équipes métier et sécurité.",
             "Passer de PHP chez Andil à React, aux Google APIs puis à C# et .NET chez Airbus m'a appris à prendre en main rapidement un nouvel environnement.",
             "En parallèle, je développe mes propres projets, comme RunMates, une application web et iOS pour rejoindre des sorties de course à pied ou de vélo près de chez soi, que je mène seul de la conception à la mise en ligne."
@@ -37,7 +37,7 @@ function getContent(lang) {
           title: 'Ce que je cherche',
           lead: '',
           rows: [
-            { label: 'Poste', value: 'Développeur full-stack, ou développeur et responsable projet' },
+            { label: 'Poste', value: 'Ingénieur logiciel' },
             { label: 'Contrat', value: 'CDI, disponible immédiatement' },
             { label: 'Lieu', value: 'Toulouse et alentours' },
             { label: 'Secteur', value: 'Aéronautique en priorité' }
@@ -129,14 +129,14 @@ function getContent(lang) {
             subjects: [],
             jobs: '' }
         ],
-        contact: { lead: 'Je cherche un CDI de développeur full-stack, ou développeur et responsable projet, à Toulouse. Aéronautique en priorité, disponible immédiatement.', email: 'E-mail', phone: 'Téléphone', cv: 'Télécharger mon CV (PDF)' }
+        contact: { lead: "Disponible immédiatement pour un CDI à Toulouse. N'hésitez pas à me contacter pour échanger sur vos projets ou opportunités.", email: 'E-mail', phone: 'Téléphone', cv: 'Télécharger mon CV (PDF)' }
       },
       en: {
         code: 'en', navLabel: 'Main navigation', langLabel: 'Language', techLabel: 'Technologies', timelineLabel: 'Projects, newest first',
         nav: { projects: 'Projects', experience: 'Experience', skills: 'Skills', education: 'Education', contact: 'Contact' },
         hero: {
-          role: "Full-stack developer in Toulouse, Master's in Information Systems (MIAGE)",
-          intro: "I design and build web applications, from requirements analysis to production. At Airbus Operations, I also led a project on the technical side, working with business and security teams.",
+          role: "Software engineer in Toulouse, Master's in Information Systems (MIAGE)",
+          intro: "I design, build and evolve web applications, from requirements analysis to production. At Airbus Operations, I also led a project on the technical side, working closely with business and security teams.",
           status: 'Available · Permanent role · Toulouse', ctaContact: 'Get in touch', ctaCv: 'Download resume',
           basedLabel: 'Based in', degreeLabel: 'Degree', degree: "Master's in Information Systems (MIAGE)", linksLabel: 'Links', cv: 'Resume (PDF)',
           photoAlt: 'Portrait of Diego Cortes'
@@ -145,7 +145,7 @@ function getContent(lang) {
           title: 'About',
           lead: '',
           paras: [
-            "With a Master's in Information Systems (MIAGE), Business Process Engineering track, I have three years of software development experience through work-study at Airbus Operations and Andil.",
+            "With a Master's in Information Systems (MIAGE), Business Process Engineering track, I have three years of software engineering and application development experience through work-study at Airbus Operations and Andil.",
             "At Airbus, as developer and project lead, I took charge of an application to recertify Google Drive access rights, from gathering requirements to production, balancing development with coordination with business and security teams.",
             "Moving from PHP at Andil to React, Google APIs and then C# and .NET at Airbus taught me to get up to speed quickly in a new environment.",
             "Alongside my work, I build my own projects, like RunMates, a web and iOS app to join running or cycling meetups nearby, which I'm leading on my own from design to release."
@@ -155,7 +155,7 @@ function getContent(lang) {
           title: "What I'm looking for",
           lead: '',
           rows: [
-            { label: 'Role', value: 'Full-stack developer, or developer and project lead' },
+            { label: 'Role', value: 'Software engineer' },
             { label: 'Contract', value: 'Permanent (CDI), available now' },
             { label: 'Location', value: 'Toulouse area' },
             { label: 'Sector', value: 'Aerospace first' }
@@ -247,7 +247,7 @@ function getContent(lang) {
             subjects: [],
             jobs: '' }
         ],
-        contact: { lead: "I'm looking for a permanent full-stack developer role, or developer and project lead, in Toulouse. Aerospace first, available now.", email: 'Email', phone: 'Phone', cv: 'Download my resume (PDF)' }
+        contact: { lead: 'Available now for a permanent role in Toulouse. Feel free to get in touch to discuss your projects or opportunities.', email: 'Email', phone: 'Phone', cv: 'Download my resume (PDF)' }
       }
     };
     var t = T[lang];
