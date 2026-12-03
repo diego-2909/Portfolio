@@ -376,7 +376,7 @@
         '<form id="create">' +
           '<div class="field"><label for="company">Entreprise</label><input id="company" required maxlength="120" placeholder="ex. Capgemini"></div>' +
           '<div class="field"><label for="code">Code du lien (facultatif)</label><input id="code" maxlength="20" placeholder="ex. cg → diego-cortes.dev/cg" autocapitalize="off" autocomplete="off" spellcheck="false"></div>' +
-          '<div class="field"><label for="note">Note (facultatif)</label><input id="note" maxlength="500" placeholder="ex. Ingénieur logiciel, via Welcome to the Jungle"></div>' +
+          '<div class="field"><label for="note">Note (facultatif)</label><input id="note" maxlength="500" placeholder="ex. Dev full-stack, via Welcome to the Jungle"></div>' +
           '<button class="btn" type="submit">Générer le lien</button>' +
         '</form>' +
         '<p class="msg error" id="create-msg"></p>' +

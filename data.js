@@ -17,7 +17,7 @@ function getContent(lang) {
         code: 'fr', navLabel: 'Navigation principale', langLabel: 'Langue', techLabel: 'Technologies', timelineLabel: 'Projets, du plus récent au plus ancien',
         nav: { projects: 'Projets', experience: 'Expérience', skills: 'Compétences', education: 'Formation', contact: 'Contact' },
         hero: {
-          role: "Ingénieur logiciel à Toulouse, diplômé d'un Master MIAGE",
+          role: "Développeur full-stack à Toulouse, diplômé d'un Master MIAGE",
           intro: "Je conçois, réalise et fais évoluer des applications web, de l'analyse du besoin jusqu'à la mise en production. Mon expérience chez Airbus Operations m'a également amené à piloter techniquement un projet, en lien étroit avec les équipes métier et sécurité.",
           status: 'Disponible · CDI · Toulouse', ctaContact: 'Me contacter', ctaCv: 'Télécharger le CV',
           basedLabel: 'Basé à', degreeLabel: 'Diplôme', degree: 'Master MIAGE', linksLabel: 'Liens', cv: 'CV (PDF)',
@@ -37,7 +37,7 @@ function getContent(lang) {
           title: 'Ce que je cherche',
           lead: '',
           rows: [
-            { label: 'Poste', value: 'Ingénieur logiciel' },
+            { label: 'Poste', value: 'Développeur full-stack' },
             { label: 'Contrat', value: 'CDI, disponible immédiatement' },
             { label: 'Lieu', value: 'Toulouse et alentours' },
             { label: 'Secteur', value: 'Aéronautique en priorité' }
@@ -135,7 +135,7 @@ function getContent(lang) {
         code: 'en', navLabel: 'Main navigation', langLabel: 'Language', techLabel: 'Technologies', timelineLabel: 'Projects, newest first',
         nav: { projects: 'Projects', experience: 'Experience', skills: 'Skills', education: 'Education', contact: 'Contact' },
         hero: {
-          role: "Software engineer in Toulouse, Master's in Information Systems (MIAGE)",
+          role: "Full-stack developer in Toulouse, Master's in Information Systems (MIAGE)",
           intro: "I design, build and evolve web applications, from requirements analysis to production. At Airbus Operations, I also led a project on the technical side, working closely with business and security teams.",
           status: 'Available · Permanent role · Toulouse', ctaContact: 'Get in touch', ctaCv: 'Download resume',
           basedLabel: 'Based in', degreeLabel: 'Degree', degree: "Master's in Information Systems (MIAGE)", linksLabel: 'Links', cv: 'Resume (PDF)',
@@ -155,7 +155,7 @@ function getContent(lang) {
           title: "What I'm looking for",
           lead: '',
           rows: [
-            { label: 'Role', value: 'Software engineer' },
+            { label: 'Role', value: 'Full-stack developer' },
             { label: 'Contract', value: 'Permanent (CDI), available now' },
             { label: 'Location', value: 'Toulouse area' },
             { label: 'Sector', value: 'Aerospace first' }
